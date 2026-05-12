@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TECHCAD</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+        }
+
+        .login-left {
+            flex: 1;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .login-left h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .login-left p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .features li i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .login-right {
+            flex: 1;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .login-logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1877f2;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 15px;
+        }
+
+        .login-btn:hover {
+            background: #166fe5;
+        }
+
+        .login-btn:disabled {
+            background: #1877f2;
+            cursor: not-allowed;
+        }
+
+        .forgot-link {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .forgot-link a {
+            color: #1877f2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #dddfe2;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 10px;
+            color: #606770;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .signup-btn:hover {
+            background: #36a420;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .error {
+            background: #ffebe8;
+            color: #fa383e;
+            border: 1px solid #fa383e;
+        }
+
+        .success {
+            background: #e7f6e9;
+            color: #1877f2;
+            border: 1px solid #1877f2;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                margin: 10px;
+            }
+
+            .login-left {
+                padding: 40px 20px;
+                min-height: auto;
+            }
+
+            .login-right {
+                padding: 40px 20px;
+                min-height: auto;
+            }
+
+            .login-left h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <h1>TECHCAD</h1>
+            <p>Your premium electronics destination</p>
+            <ul class="features">
+                <li><i class="fas fa-shield-alt"></i> Secure Shopping</li>
+                <li><i class="fas fa-truck"></i> Fast Delivery</li>
+                <li><i class="fas fa-headset"></i> 24/7 Support</li>
+                <li><i class="fas fa-gift"></i> Exclusive Offers</li>
+            </ul>
+        </div>
+
+        <div class="login-right">
+            <div class="login-logo">Welcome Back</div>
+            
+            <form id="loginForm" onsubmit="handleSimpleLogin(event)">
+                <div id="messageArea"></div>
+                
+                <div class="form-group">
+                    <input type="email" class="form-input" id="email" placeholder="Email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" id="password" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">Log In</button>
+                
+                <div class="forgot-link">
+                    <a href="#">Forgot password?</a>
+                </div>
+            </form>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <button class="signup-btn" onclick="window.location.href='signup.html'">
+                Create New Account
+            </button>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function handleSimpleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const messageArea = document.getElementById('messageArea');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Clear previous messages
+            messageArea.innerHTML = '';
+            
+            // Validate inputs
+            if (!email || !password) {
+                messageArea.innerHTML = '<div class="message error">Please fill in all fields</div>';
+                return;
+            }
+            
+            // Disable button during processing
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+            
+            // Get users from database
+            const users = JSON.parse(localStorage.getItem('techcad_users') || '[]');
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            setTimeout(() => {
+                if (user) {
+                    // Set user session using the main authentication system
+                    localStorage.setItem('techcad_current_user', JSON.stringify(user));
+                    
+                    // Update global state for immediate UI updates
+                    if (typeof state !== 'undefined') {
+                        state.user = user;
+                        // Update UI immediately
+                        updateUserUI();
+                    }
+                    
+                    messageArea.innerHTML = '<div class="message success">Login successful! Redirecting...</div>';
+                    
+                    // Redirect after delay
+                    setTimeout(() => {
+                        if (user.role === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'index.html';
+                        }
+                    }, 1500);
+                } else {
+                    messageArea.innerHTML = '<div class="message error">Invalid email or password</div>';
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Log In';
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TECHCAD</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <div class="admin-dashboard">
+    
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <i class="fas fa-microchip"></i>
+                TECHCAD
+            </div>
+            
+            <nav class="admin-nav">
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="#dashboard" class="admin-nav-link active" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#products" class="admin-nav-link" onclick="showSection('products')">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#orders" class="admin-nav-link" onclick="showSection('orders')">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#users" class="admin-nav-link" onclick="showSection('users')">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#categories" class="admin-nav-link" onclick="showSection('categories')">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#analytics" class="admin-nav-link" onclick="showSection('analytics')">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#settings" class="admin-nav-link" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+          
+            <header class="admin-header">
+                <div class="admin-header-content">
+                    <h1 id="sectionTitle">Dashboard</h1>
+                    <div class="admin-actions">
+                        <div class="admin-search">
+                            <input type="text" placeholder="Search...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="admin-notifications">
+                            <button class="notification-btn">
+                                <i class="fas fa-bell"></i>
+                                <span class="badge">3</span>
+                            </button>
+                        </div>
+                        <div class="admin-profile">
+                            <img src="images/admin-avatar.jpg" alt="Admin">
+                            <span>Admin</span>
+                            <button class="profile-dropdown">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            
+            <section class="admin-section active" id="dashboardSection">
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalProducts">0</div>
+                            <div class="stat-label">Total Products</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 12% from last month
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalUsers">0</div>
+                            <div class="stat-label">Total Users</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 8% from last month
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">Total Orders</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 23% from last month
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalRevenue">$0</div>
+                            <div class="stat-label">Total Revenue</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 18% from last month
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Sales Overview</h3>
+                            <select class="chart-period">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 3 months</option>
+                            </select>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Top Products</h3>
+                            <button class="btn btn-sm btn-secondary">View All</button>
+                        </div>
+                        <div class="top-products">
+                            
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="recent-activity">
+                    <div class="activity-header">
+                        <h3>Recent Activity</h3>
+                        <button class="btn btn-sm btn-secondary">View All</button>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        
+                    </div>
+                </div>
+            </section>
+
+           
+            <section class="admin-section" id="productsSection">
+                <div class="section-header">
+                    <h2>Products Management</h2>
+                    <button class="btn btn-primary" onclick="showProductModal()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <div class="table-actions">
+                            <select class="table-filter">
+                                <option>All Categories</option>
+                                <option>Mobile Devices</option>
+                                <option>Computers</option>
+                                <option>Gaming</option>
+                            </select>
+                            <div class="table-search">
+                                <input type="text" placeholder="Search products...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-content">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+                    <section class="admin-section" id="ordersSection">
+                <div class="section-header">
+                    <h2>Orders Management</h2>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-download"></i> Export Orders
+                    </button>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <div class="table-actions">
+                            <select class="table-filter">
+                                <option>All Orders</option>
+                                <option>Pending</option>
+                                <option>Processing</option>
+                                <option>Completed</option>
+                            </select>
+                            <div class="table-search">
+                                <input type="text" placeholder="Search orders...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-content">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+                    <section class="admin-section" id="usersSection">
+                <div class="section-header">
+                    <h2>Users Management</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Add User
+                    </button>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <div class="table-actions">
+                            <select class="table-filter">
+                                <option>All Users</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                            </select>
+                            <div class="table-search">
+                                <input type="text" placeholder="Search users...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-content">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Role</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="admin-section" id="categoriesSection">
+                <div class="section-header">
+                    <h2>Categories Management</h2>
+                    <button class="btn btn-primary" onclick="showCategoryModal()">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                </div>
+
+                <div class="categories-grid">
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section class="admin-section" id="analyticsSection">
+                <div class="section-header">
+                    <h2>Analytics & Reports</h2>
+                    <div class="date-range">
+                        <input type="date" id="startDate">
+                        <span>to</span>
+                        <input type="date" id="endDate">
+                        <button class="btn btn-secondary">Apply</button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Sales by Category</h3>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Customer Growth</h3>
+                        <div class="chart-container">
+                            <canvas id="customerChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Revenue Trends</h3>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Top Selling Products</h3>
+                        <div class="top-selling-list">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="admin-section" id="settingsSection">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Store Settings</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Store Name</label>
+                                <input type="text" value="TECHCAD">
+                            </div>
+                            <div class="form-group">
+                                <label>Store Email</label>
+                                <input type="email" value="support@techcad.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Store Phone</label>
+                                <input type="tel" value="+250 788 443 382">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Payment Settings</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="cashOnDelivery" checked>
+                                    <label for="cashOnDelivery">Cash on Delivery</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="cardPayment" checked>
+                                    <label for="cardPayment">Credit/Debit Card</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="mobilePayment">
+                                    <label for="mobilePayment">Mobile Money</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Shipping Settings</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Free Shipping Threshold</label>
+                                <input type="number" value="50">
+                            </div>
+                            <div class="form-group">
+                                <label>Standard Shipping Fee</label>
+                                <input type="number" value="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Express Shipping Fee</label>
+                                <input type="number" value="15">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="productModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Product</h3>
+                <button class="btn-close" onclick="closeProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="saveProduct(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="pName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Brand</label>
+                            <input type="text" id="pBrand" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="pDescription" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="pCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="mobile">Mobile Devices</option>
+                                <option value="computers">Computers</option>
+                                <option value="gaming">Gaming</option>
+                                <option value="smart-home">Smart Home</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Subcategory</label>
+                            <input type="text" id="pSubcategory">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price</label>
+                            <input type="number" id="pPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Original Price</label>
+                            <input type="number" id="pOriginalPrice" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stock</label>
+                            <input type="number" id="pStock" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="url" id="pImageUrl">
+                        </div>
+                    </div>
+
+                    <div class="form-row checkbox-row">
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="pFeatured">
+                                <label for="pFeatured">Featured</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="pHotDeal">
+                                <label for="pHotDeal">Hot Deal</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <button class="back-button" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

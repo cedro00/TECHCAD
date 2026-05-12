@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - TECHCAD</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-main">
+                <div class="navbar-brand">
+                    <i class="fas fa-microchip"></i>
+                    TECHCAD
+                </div>
+                
+                <div class="navbar-center">
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search for products, brands, categories..." id="searchInput">
+                        <button class="search-btn" onclick="searchProducts()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="navbar-actions">
+                    <div class="currency-selector">
+                        <span class="currency-display">Frw RWF</span>
+                    </div>
+                    <a href="login.html" class="nav-link" title="Account">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="wishlist.html" class="nav-link wishlist-link">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="menu-bar">
+        <div class="container">
+            <div class="menu-content">
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a href="index.html" class="menu-link">Home</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="products.html" class="menu-link">Products</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">Categories <i class="fas fa-chevron-down"></i></a>
+                        <div class="menu-dropdown">
+                            <a href="products.html?category=mobile" class="menu-dropdown-item">
+                                <i class="fas fa-mobile"></i> Phones
+                            </a>
+                            <a href="products.html?category=mobile&subcategory=android" class="menu-dropdown-item">
+                                <i class="fas fa-android"></i> Android
+                            </a>
+                            <a href="products.html?category=mobile&subcategory=iphone" class="menu-dropdown-item">
+                                <i class="fab fa-apple"></i> iPhone
+                            </a>
+                            <a href="products.html?category=computers" class="menu-dropdown-item">
+                                <i class="fas fa-laptop"></i> Laptops
+                            </a>
+                            <a href="products.html?category=computers&subcategory=gaming" class="menu-dropdown-item">
+                                <i class="fas fa-gamepad"></i> Gaming
+                            </a>
+                            <a href="products.html?category=computers&subcategory=office" class="menu-dropdown-item">
+                                <i class="fas fa-briefcase"></i> Office
+                            </a>
+                            <a href="products.html?category=accessories" class="menu-dropdown-item">
+                                <i class="fas fa-headphones"></i> Accessories
+                            </a>
+                            <a href="products.html?category=accessories&subcategory=headphones" class="menu-dropdown-item">
+                                <i class="fas fa-headphones"></i> Headphones
+                            </a>
+                            <a href="products.html?category=accessories&subcategory=keyboards" class="menu-dropdown-item">
+                                <i class="fas fa-keyboard"></i> Keyboards
+                            </a>
+                            <a href="products.html?category=smart-home&subcategory=watches" class="menu-dropdown-item">
+                                <i class="fas fa-clock"></i> Smart Watches
+                            </a>
+                            <a href="products.html?category=gaming" class="menu-dropdown-item">
+                                <i class="fas fa-gamepad"></i> Gaming
+                            </a>
+                        </div>
+                    </li>
+                    <li class="menu-item">
+                        <a href="products.html?deals=true" class="menu-link">Hot Deals</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="wishlist.html" class="menu-link">Wishlist</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="cart.html" class="menu-link">Cart</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <script>
+    (function() {
+        var page = window.location.pathname.split('/').pop() || 'index.html';
+        var search = window.location.search;
+        document.querySelectorAll('.menu-link').forEach(function(link) {
+            var href = link.getAttribute('href');
+            if (!href || href === '#') return;
+            var linkBase = href.split('?')[0];
+            var linkSearch = href.indexOf('?') !== -1 ? href.split('?')[1] : '';
+            if (linkBase === page && (!linkSearch || search.indexOf(linkSearch) !== -1)) {
+                link.classList.add('active');
+            }
+        });
+    })();
+    </script>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="navbar-brand">
+                <i class="fas fa-microchip"></i>
+                TECHCAD
+            </div>
+        </div>
+        <div class="mobile-menu-nav">
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="products.html?category=mobile">Mobile Devices</a>
+            <a href="products.html?category=computers">Computers</a>
+            <a href="products.html?category=gaming">Gaming</a>
+            <a href="products.html?category=smart-home">Smart Home</a>
+            <a href="cart.html">Cart</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="login.html">Account</a>
+        </div>
+    </div>
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <section class="section">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="products.html">Products</a>
+                <span>/</span>
+                <span id="breadcrumbCategory">Product Details</span>
+            </nav>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="product-layout">
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainImage" src="images/0.jfif" alt="Product Image">
+                        <button class="zoom-btn" onclick="toggleZoom()">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                    </div>
+                    <div class="thumbnail-grid" id="thumbnailGrid">
+                        <img src="images/0.jfif" alt="Thumbnail 1" class="thumbnail active" onclick="changeMainImage(this.src)">
+                        <img src="images/1.jfif" alt="Thumbnail 2" class="thumbnail" onclick="changeMainImage(this.src)">
+                        <img src="images/2.jfif" alt="Thumbnail 3" class="thumbnail" onclick="changeMainImage(this.src)">
+                        <img src="images/3.jfif" alt="Thumbnail 4" class="thumbnail" onclick="changeMainImage(this.src)">
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-header">
+                        <h1 id="productName">iPhone 15 Pro Max</h1>
+                        <div class="product-meta">
+                            <span class="product-category" id="productCategory">Mobile Devices</span>
+                            <span class="product-brand" id="productBrand">Apple</span>
+                        </div>
+                    </div>
+
+                    <div class="product-rating" id="productRating">
+                        <div class="stars">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star-half-alt star"></i>
+                        </div>
+                        <span>4.8</span>
+                        <span class="rating-count">(245 reviews)</span>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div class="price-current" id="currentPrice">$1,199.99</div>
+                        <div class="price-original" id="originalPrice">$1,399.99</div>
+                        <div class="price-discount" id="discountBadge">14% OFF</div>
+                    </div>
+
+                    <div class="product-description" id="productDescription">
+                        <p>The iPhone 15 Pro Max features a stunning titanium design, A17 Pro chip, and advanced camera system.</p>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQuantity(-1)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                            <button class="quantity-btn" onclick="changeQuantity(1)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-full" onclick="addToCart('1')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-secondary btn-full" onclick="buyNow()">
+                                <i class="fas fa-bolt"></i> Buy Now
+                            </button>
+                        </div>
+                        
+                        <div class="secondary-actions">
+                            <button class="btn btn-outline" onclick="toggleWishlist('1')">
+                                <i class="fas fa-heart" id="wishlistIcon"></i> Add to Wishlist
+                            </button>
+                            <button class="btn btn-outline" onclick="shareProduct()">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Free Shipping</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>1 Year Warranty</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-undo"></i>
+                            <span>30 Days Return</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-headset"></i>
+                            <span>24/7 Support</span>
+                        </div>
+                    </div>
+
+                    <div class="stock-info">
+                        <div class="stock-status" id="stockStatus">
+                            <i class="fas fa-check-circle"></i>
+                            <span>In Stock - Ready to Ship</span>
+                        </div>
+                        <div class="shipping-info">
+                            <i class="fas fa-clock"></i>
+                            <span>Usually ships within 24 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="product-tabs">
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="showTab('description')">Description</button>
+                    <button class="tab-btn" onclick="showTab('specifications')">Specifications</button>
+                    <button class="tab-btn" onclick="showTab('reviews')">Reviews</button>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="descriptionTab">
+                        <div class="product-description-full" id="fullDescription">
+                            </div>
+                    </div>
+
+                    <div class="tab-pane" id="specificationsTab">
+                        <div class="product-specifications">
+                            <table class="specs-table" id="specsTable">
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="reviewsTab">
+                        <div class="product-reviews">
+                            <div class="reviews-summary" id="reviewsSummary">
+                                <!-- Reviews summary will be loaded by JavaScript -->
+                            </div>
+                            <div class="reviews-list" id="reviewsList">
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="loadMoreReviews()">
+                                Load More Reviews
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Related Products</h2>
+                <p class="section-subtitle">You might also like these products</p>
+            </div>
+            
+            <div class="product-grid" id="relatedProducts">
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated with TECHCAD</h2>
+                <p>Get the latest updates on new products and exclusive offers</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-microchip"></i> TECHCAD</h3>
+                    <p>Your trusted partner for premium electronics. We bring you the latest technology with exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/250788443382?text=Hello%20TECHCAD!%20I'm%20interested%20in%20your%20products" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="products.html?deals=true">Hot Deals</a></li>
+                        <li><a href="products.html?category=new">New Arrivals</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=mobile">Mobile Devices</a></li>
+                        <li><a href="products.html?category=computers">Computers</a></li>
+                        <li><a href="products.html?category=gaming">Gaming</a></li>
+                        <li><a href="products.html?category=smart-home">Smart Home</a></li>
+                        <li><a href="products.html?category=accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Warranty</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+250788443382"><i class="fas fa-phone"></i> +250 788 443 382</a></li>
+                        <li><a href="mailto:support@techcad.com"><i class="fas fa-envelope"></i> support@techcad.com</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TECHCAD. All rights reserved. | Premium Electronics Store</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-modal-overlay" onclick="toggleAuthModal()"></div>
+        <div class="auth-modal-box">
+            <button class="auth-modal-close" onclick="toggleAuthModal()"><i class="fas fa-times"></i></button>
+            <div class="auth-modal-brand"><i class="fas fa-microchip"></i> TECHCAD</div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+                <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+            <div id="loginTab" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="modalEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="modalPassword" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" style="width:100%;margin-top:0.5rem" onclick="modalLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <p class="auth-switch">Don't have an account? <a href="#" onclick="switchAuthTab('signup');return false;">Sign Up</a></p>
+            </div>
+            <div id="signupTab" class="auth-form" style="display:none">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="modalName" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="modalSignupEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="modalSignupPassword" placeholder="Create a password">
+                </div>
+                <button class="btn btn-primary" style="width:100%;margin-top:0.5rem" onclick="modalSignup()">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="switchAuthTab('login');return false;">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zoom Modal -->
+    <div class="zoom-modal" id="zoomModal" onclick="closeZoom()">
+        <div class="zoom-content">
+            <img id="zoomImage" src="" alt="Zoomed Product Image">
+            <button class="zoom-close" onclick="closeZoom()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <button class="back-button" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

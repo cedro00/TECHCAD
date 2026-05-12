@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - TECHCAD</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-main">
+                <div class="navbar-brand">
+                    <i class="fas fa-microchip"></i>
+                    TECHCAD
+                </div>
+                
+                <div class="navbar-center">
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search for products, brands, categories..." id="searchInput">
+                        <button class="search-btn" onclick="searchProducts()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="navbar-actions">
+                    <a href="login.html" class="nav-link">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="wishlist.html" class="nav-link wishlist-link">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="navbar-brand">
+                <i class="fas fa-microchip"></i>
+                TECHCAD
+            </div>
+        </div>
+        <div class="mobile-menu-nav">
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="products.html?category=mobile">Mobile Devices</a>
+            <a href="products.html?category=computers">Computers</a>
+            <a href="products.html?category=gaming">Gaming</a>
+            <a href="products.html?category=smart-home">Smart Home</a>
+            <a href="cart.html">Cart</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="login.html">Account</a>
+        </div>
+    </div>
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <section class="section">
+        <div class="container">
+            <div class="page-header">
+                <h1>Shopping Cart</h1>
+                <p>Review and manage your selected items</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="cart-layout">
+                    <div class="cart-main">
+                    <div class="cart-table">
+                        <div class="cart-header">
+                            <h3>Cart Items (<span id="cartItemCount">0</span>)</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="clearCart()">
+                                <i class="fas fa-trash"></i> Clear Cart
+                            </button>
+                        </div>
+                        
+                        <div id="cartItems">
+                                    </div>
+                    </div>
+
+                            <div class="empty-cart" id="emptyCart" style="display: none;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Looks like you haven't added any items to your cart yet</p>
+                        <a href="products.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-shopping-bag"></i> Start Shopping
+                        </a>
+                    </div>
+
+                    
+                    <div class="continue-shopping">
+                        <a href="products.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Continue Shopping
+                        </a>
+                        <a href="payment.html" class="btn btn-primary">
+                            <i class="fas fa-credit-card"></i> Pay
+                        </a>
+                    </div>
+                </div>
+
+                            <div class="cart-sidebar">
+                    <div class="payment-section">
+                        <h3>Choose Payment Method</h3>
+                        
+                        <div class="payment-options">
+                            <div class="payment-option" onclick="selectPayment('mobile')">
+                                <i class="fas fa-mobile-alt"></i>
+                                <div class="payment-info">
+                                    <h4>Mobile Money</h4>
+                                    <p>Pay using your mobile money account</p>
+                                    <small>Phone: 0788443381</small>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-option" onclick="selectPayment('momo')">
+                                <i class="fas fa-wallet"></i>
+                                <div class="payment-info">
+                                    <h4>Momo Pay</h4>
+                                    <p>Pay using Momo mobile money</p>
+                                    <small>Code: *4655676#</small>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-option" onclick="selectPayment('card')">
+                                <i class="fas fa-credit-card"></i>
+                                <div class="payment-info">
+                                    <h4>Card Payment</h4>
+                                    <p>Pay using credit/debit card</p>
+                                    <small>Visa, Mastercard, etc.</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="selected-payment" id="selectedPayment" style="display: none;">
+                            <h4>Selected Payment: <span id="selectedPaymentText"></span></h4>
+                            <button class="btn btn-primary btn-full btn-lg" onclick="console.log('Button clicked!'); testPaymentRedirect(); alert('Testing: Button clicked and should redirect to payment.html'); setTimeout(() => { window.location.href = 'payment.html'; }, 1000)">
+                            <i class="fas fa-lock"></i> Proceed to Payment
+                        </button>
+                        <button class="btn btn-secondary" onclick="testFunction()" style="margin-top: 10px;">
+                            <i class="fas fa-bug"></i> Test Function
+                        </button>
+                        </div>
+                    </div>
+                </div>   
+                        <div class="shipping-info">
+                            <h4>Shipping Information</h4>
+                            <div class="shipping-option">
+                                <i class="fas fa-truck"></i>
+                                <div class="shipping-details">
+                                    <strong>Standard Shipping</strong>
+                                    <span>5-7 business days - Free on orders over $50</span>
+                                </div>
+                            </div>
+                            <div class="shipping-option">
+                                <i class="fas fa-bolt"></i>
+                                <div class="shipping-details">
+                                    <strong>Express Shipping</strong>
+                                    <span>2-3 business days - $15.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">You Might Also Like</h2>
+                <p class="section-subtitle">Recommended products based on your cart</p>
+            </div>
+            
+            <div class="product-grid" id="recommendedProducts">
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated with TECHCAD</h2>
+                <p>Get the latest updates on new products and exclusive offers</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-microchip"></i> TECHCAD</h3>
+                    <p>Your trusted partner for premium electronics. We bring you the latest technology with exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/250788443382?text=Hello%20TECHCAD!%20I'm%20interested%20in%20your%20products" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="products.html?deals=true">Hot Deals</a></li>
+                        <li><a href="products.html?category=new">New Arrivals</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=mobile">Mobile Devices</a></li>
+                        <li><a href="products.html?category=computers">Computers</a></li>
+                        <li><a href="products.html?category=gaming">Gaming</a></li>
+                        <li><a href="products.html?category=smart-home">Smart Home</a></li>
+                        <li><a href="products.html?category=accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Warranty</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+250788443382"><i class="fas fa-phone"></i> +250 788 443 382</a></li>
+                        <li><a href="mailto:support@techcad.com"><i class="fas fa-envelope"></i> support@techcad.com</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; TECHCAD. All rights reserved. | Premium Electronics Store</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <button class="back-button" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Call displayCart to update cart display
+        displayCart();
+        
+        function goToPayment() {
+            console.log('goToPayment function called');
+            window.location.href = 'payment.html';
+        }
+        
+        // Make function globally accessible
+        window.goToPayment = goToPayment;
+        
+        function testPaymentRedirect() {
+            console.log('testPaymentRedirect function called');
+            alert('Test: goToPayment function is ' + (typeof window.goToPayment === 'function' ? 'available' : 'not available'));
+        }
+        
+        function testFunction() {
+            console.log('testFunction called');
+            alert('Test: JavaScript is working properly');
+        }
+    </script>
+</body>
+</html>

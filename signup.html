@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - TECHCAD</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signup-container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+        }
+
+        .signup-left {
+            flex: 1;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #1877f2 0%, #166fe5 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .signup-left h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .signup-left p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .benefits {
+            list-style: none;
+        }
+
+        .benefits li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .benefits li i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .signup-right {
+            flex: 1;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .signup-logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1877f2;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px rgba(66, 183, 42, 0.2);
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 12px;
+            background: #42b72a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 15px;
+        }
+
+        .signup-btn:hover {
+            background: #36a420;
+        }
+
+        .signup-btn:disabled {
+            background: #dddfe2;
+            cursor: not-allowed;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-link a {
+            color: #1877f2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #dddfe2;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 10px;
+            color: #606770;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .signin-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .signin-btn:hover {
+            background: #166fe5;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .error {
+            background: #ffebe8;
+            color: #fa383e;
+            border: 1px solid #fa383e;
+        }
+
+        .success {
+            background: #e7f6e9;
+            color: #1877f2;
+            border: 1px solid #1877f2;
+        }
+
+        .terms {
+            font-size: 12px;
+            color: #606770;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .terms a {
+            color: #1877f2;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .signup-container {
+                flex-direction: column;
+                margin: 10px;
+            }
+
+            .signup-left {
+                padding: 40px 20px;
+                min-height: auto;
+            }
+
+            .signup-right {
+                padding: 40px 20px;
+                min-height: auto;
+            }
+
+            .signup-left h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-left">
+            <h1>Join TECHCAD</h1>
+            <p>Create your account and start shopping</p>
+            <ul class="benefits">
+                <li><i class="fas fa-gift"></i> Exclusive Offers</li>
+                <li><i class="fas fa-bell"></i> Order Tracking</li>
+                <li><i class="fas fa-heart"></i> Save Wishlist</li>
+                <li><i class="fas fa-shield-alt"></i> Secure Shopping</li>
+            </ul>
+        </div>
+
+        <div class="signup-right">
+            <div class="signup-logo">Create Account</div>
+            
+            <form id="signupForm" onsubmit="handleSimpleSignup(event)">
+                <div id="messageArea"></div>
+                
+                <div class="form-group">
+                    <input type="text" class="form-input" id="name" placeholder="Full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" class="form-input" id="email" placeholder="Email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" id="password" placeholder="New password" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm password" required>
+                </div>
+                
+                <div class="terms">
+                    By clicking Sign Up, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+                </div>
+                
+                <button type="submit" class="signup-btn" id="signupBtn">Sign Up</button>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+
+                <button class="signin-btn" onclick="window.location.href='login.html'">
+                    Already have an account?
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script>
+        function handleSimpleSignup(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const messageArea = document.getElementById('messageArea');
+            const signupBtn = document.getElementById('signupBtn');
+            
+            // Clear previous messages
+            messageArea.innerHTML = '';
+            
+            // Validate inputs
+            if (!name || !email || !password || !confirmPassword) {
+                messageArea.innerHTML = '<div class="message error">Please fill in all fields</div>';
+                return;
+            }
+            
+            // Validate password match
+            if (password !== confirmPassword) {
+                messageArea.innerHTML = '<div class="message error">Passwords do not match</div>';
+                return;
+            }
+            
+            // Validate password length
+            if (password.length < 6) {
+                messageArea.innerHTML = '<div class="message error">Password must be at least 6 characters</div>';
+                return;
+            }
+            
+            // Disable button during processing
+            signupBtn.disabled = true;
+            signupBtn.textContent = 'Creating account...';
+            
+            // Get users from database
+            const users = JSON.parse(localStorage.getItem('techcad_users') || '[]');
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                messageArea.innerHTML = '<div class="message error">Email already exists</div>';
+                signupBtn.disabled = false;
+                signupBtn.textContent = 'Sign Up';
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now().toString(),
+                name: name,
+                email: email,
+                password: password,
+                role: 'user',
+                createdAt: new Date().toISOString()
+            };
+            
+            // Save user to database
+            users.push(newUser);
+            localStorage.setItem('techcad_users', JSON.stringify(users));
+            
+            setTimeout(() => {
+                messageArea.innerHTML = '<div class="message success">Account created successfully! Redirecting to login...</div>';
+                
+                // Redirect to login after delay
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
